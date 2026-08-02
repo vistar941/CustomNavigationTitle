@@ -87,7 +87,7 @@ struct ScrollAwareTitleModifier<V: View>: ViewModifier {
 
     private var resolvedAnimation: Animation {
         if preferredSolariumEffect, animation == nil {
-            let u = 0.1 // min(abs(scrollVelocity.dy) / 2, 1)
+            let u = 0.5 // min(abs(scrollVelocity.dy) / 2, 1)
             let durationScale = 1 - 0.5 * u
 
             return isShowNavigationTitle
