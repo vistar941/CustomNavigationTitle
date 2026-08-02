@@ -6,7 +6,9 @@
 
 CustomNavigationTitle is a simple SwiftUI package that animates the display and hiding of the navigation title based on scrolling. (This effect is used in Apple's native Settings, Mail, and App Store apps.)
 
-![Demo](Assets/demo01.gif)
+| | |
+|---|---|
+| <img src="Assets/demo01.gif" width="300"> | <img src="Assets/demo02.gif" width="300"> |
 
 ## Features
 - The title fades in and out based on scrolling.

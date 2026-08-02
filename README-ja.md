@@ -6,7 +6,9 @@
 
 CustomNavigationTitleは、スクロールに応じてナビゲーションタイトルをアニメーション付きで表示・非表示にするSwiftUI用のシンプルなパッケージです。(この効果はApple純正の設定アプリ、メールアプリ、AppStoreアプリで使われています。)
 
-![Demo](Assets/demo01.gif)
+| | |
+|---|---|
+| <img src="Assets/demo01.gif" width="300"> | <img src="Assets/demo02.gif" width="300"> |
 
 ## 特徴
 - スクロールに応じてタイトルがフェードイン・アウト
