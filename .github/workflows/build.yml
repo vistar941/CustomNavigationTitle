@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: iOS
+            destination: generic/platform=iOS Simulator
+          - platform: Mac Catalyst
+            destination: generic/platform=macOS,variant=Mac Catalyst
+          - platform: macOS
+            destination: platform=macOS
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: >-
+          xcodebuild
+          -scheme CustomNavigationTitle
+          -destination '${{ matrix.destination }}'
+          CODE_SIGNING_ALLOWED=NO
+          build

@@ -13,7 +13,7 @@ struct ContentView: View {
         NavigationStack{
             List {
                 Section{
-                    VStack(spacing: 10){
+                    VStack(alignment: .leading, spacing: 10){
                         Image(systemName: "hand.raised.app.fill")
                             .resizable()
                             .scaledToFit()
@@ -24,12 +24,11 @@ struct ContentView: View {
                             .bold()
                             .titleVisibilityAnchor()
                         Text("Control which apps can access your data, location, camera, and microphone, and manage safety protections. [Learn more..](https://www.apple.com).")
-                            .multilineTextAlignment(.center)
+                            .multilineTextAlignment(.leading)
 
                     }
-                    .padding(22)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .overlay(alignment: .topLeading){
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .overlay(alignment: .top){
                         Text("This is Demo")
                             .fontWeight(.heavy)
                             .foregroundStyle(.red)
@@ -43,7 +42,7 @@ struct ContentView: View {
                 }
             }
 #if canImport(UIKit)
-            .listStyle(.insetGrouped)
+            .listStyle(.automatic)
 #endif
             .scrollAwareTitle("Privacy & Security")
             .navigationTitle("Hello!")

@@ -20,10 +20,20 @@ extension View {
     }
 }
 
-private struct ScrollAwareTitleModifier<V: View>: ViewModifier {
+struct ScrollAwareTitleModifier<V: View>: ViewModifier {
     @State private var isShowNavigationTitle = false
     @Environment(\.scrollAwareTitleAnimation) private var animation
+
     let title: V
+    let preferredSolariumEffect: Bool
+    var useSolariumEffect: Bool {
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            return preferredSolariumEffect
+        }
+        #endif
+        return false
+    }
 
     func body(content: Content) -> some View {
         content
@@ -43,12 +53,14 @@ private struct ScrollAwareTitleModifier<V: View>: ViewModifier {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     title
-                        .bold()
+                        .font(titleFont)
                         .lineLimit(1)
                         .opacity(isShowNavigationTitle ? 1 : 0)
-                        .animation(animation, value: isShowNavigationTitle)
+                        .blur(radius: preferredSolariumEffect ? (isShowNavigationTitle ? 0 : 4) : 0)
+                        .offset(y: preferredSolariumEffect ? (isShowNavigationTitle ? 0 : 15) : 0)
+                        .animation(resolvedAnimation, value: isShowNavigationTitle)
                 }
-#if compiler(>=6.2)
+                #if compiler(>=6.2)
                 .modifier{
                     if #available(iOS 26.0, macOS 26.0, macCatalyst 26.0, *) {
                         $0.sharedBackgroundVisibility(.hidden)
@@ -56,33 +68,61 @@ private struct ScrollAwareTitleModifier<V: View>: ViewModifier {
                         $0
                     }
                 }
-#endif
+                #endif
             }
-#if canImport(UIKit)
+            #if canImport(UIKit)
             .navigationBarTitleDisplayMode(.inline)
-#endif
+            #endif
+    }
+
+    private var titleFont: Font {
+        if #available(iOS 26.0, macOS 26.0, macCatalyst 26.0, *) {
+            // UICTFontTextStyleHeadline, weight: .semibold
+            Font.headline.weight(.semibold)
+        } else {
+            // UICTFontTextStyleShortEmphasizedBody
+            Font.body.bold().leading(.tight)
+        }
+    }
+
+    private var resolvedAnimation: Animation {
+        if preferredSolariumEffect, animation == nil {
+            let u = 0.5 // min(abs(scrollVelocity.dy) / 2, 1)
+            let durationScale = 1 - 0.5 * u
+
+            return isShowNavigationTitle
+                ? .spring(duration: 0.45 * durationScale, bounce: 0.4 * u)
+                : .spring(duration: 0.70 * durationScale, bounce: 0.4 * u)
+        }
+        return animation ?? .easeIn(duration: 0.15)
     }
 }
 
+
+
+
 extension View {
     public func scrollAwareTitle<V: View>(@ViewBuilder _ title: () -> V) -> some View {
-        modifier(ScrollAwareTitleModifier(title: title()))
+        modifier(ScrollAwareTitleModifier(title: title(), preferredSolariumEffect: false))
+    }
+    internal func _scrollAwareTitle<V: View>(@ViewBuilder _ title: () -> V) -> some View {
+        modifier(ScrollAwareTitleModifier(title: title(), preferredSolariumEffect: true))
     }
 }
 
 extension View {
     @_disfavoredOverload public func scrollAwareTitle<S: StringProtocol>(_ title: S) -> some View {
-        scrollAwareTitle{
+        _scrollAwareTitle{
             Text(title)
         }
     }
     public func scrollAwareTitle(_ title: LocalizedStringKey) -> some View {
-        scrollAwareTitle{
+        _scrollAwareTitle{
             Text(title)
         }
     }
     @_disfavoredOverload public func scrollAwareTitle(_ title: LocalizedStringResource) -> some View {
-        scrollAwareTitle{
+        _scrollAwareTitle{
             Text(title)
         }
     }
