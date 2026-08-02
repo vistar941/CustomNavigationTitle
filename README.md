@@ -72,8 +72,17 @@ struct ContentView: View {
 }
 ```
 
+Custom title views use the opacity animation only. The blur and offset effect for iOS 26 and later is available only when using a string-based title API.
+
+### Using a Custom Animation
+```swift
+.scrollAwareTitle("CustomTitle")
+.scrollAwareTitleAnimation(.spring(duration: 0.4))
+```
+
+Pass `nil`, or omit `.scrollAwareTitleAnimation(_:)`, to use the built-in animation selected for the current OS version.
+
 ## License
 Provided under the MIT License.
 
 vistar941 © 2026
-

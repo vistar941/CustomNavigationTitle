@@ -72,6 +72,16 @@ struct ContentView: View {
 }
 ```
 
+カスタムタイトルビューでは、opacityのアニメーションのみが使用されます。iOS 26以降向けのblurとoffsetを使用したエフェクトは、文字列ベースのタイトルAPIを使用した場合にのみ有効です。
+
+### カスタムアニメーションを使用
+```swift
+.scrollAwareTitle("CustomTitle")
+.scrollAwareTitleAnimation(.spring(duration: 0.4))
+```
+
+`nil`を指定するか、`.scrollAwareTitleAnimation(_:)`を使用しない場合は、現在のOSバージョンに応じた組み込みのアニメーションが使用されます。
+
 ## ライセンス
 MIT ライセンスのもとで提供されます。
 
